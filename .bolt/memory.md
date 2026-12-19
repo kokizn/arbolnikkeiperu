@@ -3,7 +3,7 @@
 ## Product intent & audience
 
 - Aplicación web "Árbol Genealógico Nikkei del Perú": árbol genealógico de familias de la comunidad nikkei (descendientes japoneses) en Perú.
-- Usuario final aparenta ser personas de la comunidad / el propio usuario gestionando registros familiares; requiere claridad y facilidad de uso por encima de todo.
+- Usuario final: el propio usuario gestionando registros familiares; requiere claridad y facilidad de uso.
 - Objetivo declarado: árbol genealógico profesional, claro y fácil de utilizar.
 
 ## Brand personality & voice
@@ -13,24 +13,25 @@
 
 ## Visual design & UX direction
 
-- Tarjetas de persona: nombres y apellidos en tamaño de letra ligeramente reducido; **sin fechas de nacimiento visibles**.
-- Líneas de conexión mejoradas y claras entre padres, parejas e hijos.
-- Generaciones organizadas en niveles verticales claros y ordenados.
-- Interacciones requeridas: botones para expandir/ocultar hijos por nodo; búsqueda por apellidos.
-- Importación/exportación de datos en Excel y PDF debe permanecer accesible.
-- Preferencia implícita: evitar repetición visual de la misma persona (padre mostrado duplicado como cónyuge).
+- Tarjetas de persona: nombres y apellidos con letra ligeramente reducida; **sin fechas de nacimiento visibles**.
+- Líneas de conexión claras entre padres, parejas e hijos; generaciones en niveles verticales ordenados.
+- Interacciones requeridas: expandir/ocultar hijos por nodo; búsqueda por apellidos.
+- Importación/exportación en Excel y PDF debe permanecer accesible.
+- Evitar repetición visual de la misma persona (padre duplicado como cónyuge).
+- Mejoras de diseño, líneas de parentesco y presentación de generaciones quedan **aplazadas** hasta restaurar el funcionamiento previo (fase 2).
 
 ## Decisions, constraints & rationale
 
-- Backend: Supabase (persistencia de familias e integrantes). Mantener conexión existente.
-- Regla crítica del usuario: **no perder ningún registro ni información**; no eliminar/reemplazar datos; no crear un proyecto nuevo; revisar y corregir errores antes de modificar.
-- Deduplicación de personas requerida: evitar que una persona aparezca dos veces cuando es padre y también cónyuge (tratar identidad de persona como única).
-- Estado actual verificado: el proyecto estaba vacío (solo README y config sin contenido) y la base de datos Supabase no contenía tablas con registros de familias en este entorno. Se propuso al usuario: (A) construir la app nueva e importar datos desde Excel, o (B) restaurar una versión previa con el historial de versiones de Bolt y luego aplicar correcciones.
-- La deduplicación debe preservar la integridad referencial (relaciones padre/hijo, cónyuge) al corregir el árbol.
+- Backend: Supabase (persistencia de familias e integrantes). Mantener la conexión existente.
+- Reglas críticas del usuario: **no perder ningún registro**; no eliminar/reemplazar datos ni la base de datos de Supabase; **no migrar a Bolt Database**; no crear otro proyecto.
+- El usuario eligió la **OPCIÓN B**: restaurar una versión previa desde el historial de versiones de Bolt (árbol que ya funcionaba con registros) y luego corregir/mejorar.
+- Verificado: el proyecto actual está vacío (solo README y configs) y la base de datos Supabase no tiene tablas con registros en este entorno. El asistente no tiene acceso al historial de versiones de Bolt; la restauración debe hacerla el usuario desde la UI (ícono de reloj), o alternativamente reconstruir la app e importar desde Excel si no hay versiones guardadas.
+- Esperando confirmación del usuario ("ya está restaurada" o indicación de Excel) antes de continuar.
+- Deduplicación de personas requerida: identidad de persona única (no duplicar padre como cónyuge), preservando integridad referencial.
 
 ## Open questions & assumptions
 
-- ¿Dónde están realmente los datos? Asumido que pueden existir en un Excel del usuario o en una versión anterior del proyecto (historial de Bolt). Pendiente de confirmación por el usuario.
+- ¿Existe una versión guardada en el historial de Bolt con el árbol funcionando? Pendiente de que el usuario revise y restaure. Si no existe, ¿tiene el Excel con los registros para importación?
 - ¿La app debe soportar múltiples familias con búsqueda cruzada por apellido, o una familia principal? Sin confirmar.
-- Esquema de datos exacto (campos por persona, manejo de múltiples matrimonios) aún no definido ni confirmado con el usuario.
-- Autenticación: conexión con Supabase asume uso de credenciales mediante variables de entorno / configuración segura del proyecto; nunca versionar claves ni tokens.
+- Esquema de datos exacto (campos por persona, múltiples matrimonios) aún no confirmado.
+- Autenticación: credenciales de Supabase mediante variables de entorno / configuración segura; nunca versionar claves ni tokens.
